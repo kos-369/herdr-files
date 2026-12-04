@@ -1,8 +1,8 @@
 // A lazy file browser for the focused pane's folder, with bounded read-only previews.
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, Editor, EditorState } from "gpui-base";
-import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window } from "herdr";
-import { props, openOverlay, closeOverlay, notify, appHome, home, layout, run, shared, setShared } from "herdr";
+import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, props } from "herdr";
+import { openOverlay, closeOverlay, notify, appHome, home, layout, run, shared, setShared } from "herdr";
 import { InputState, Input, Scrollbar, v_virtual_list, VirtualListScrollHandle } from "gpui-base";
 
 // The panels share data in one VM, but their host tasks belong to separate copies.
@@ -510,15 +510,19 @@ export default class Files extends View {
     if (this.query && this.searchKey !== this.context?.key) this.find(cx);
     const t = theme();
     const font = this.code ? settings() : null;
+    const bare = props()?.bare === true;
     return v_flex().id("files").track_focus(this.handle).on_key_down((e, cx) => {
       if (e.keystroke !== "escape" || !this.file) return;
       this.back(cx);
       cx.stop_propagation();
-    }).size_full().min_h(0).rounded(10).overflow_hidden().bg(t.background).border_1().border_color(t.border).text_color(t.foreground).text_size(13)
-      .child(h_flex().h(42).flex_none().px(14).gap(8).items_center().border_b(1).border_color(t.border)
+    }).size_full().min_h(0).overflow_hidden().text_color(t.foreground).text_size(13)
+      .when(!bare, el => el.rounded(10).bg(t.background).border_1().border_color(t.border))
+      .child(h_flex().h(bare ? 32 : 42).flex_none().px(14).gap(8).items_center()
+        .when(bare, el => el.text_size(12.5))
+        .when(!bare, el => el.border_b(1).border_color(t.border))
         .when(Boolean(this.file), el => el.child(div().id("files-back").w(20).cursor_pointer().text_color(t.muted).on_click((_e, cx) => this.back(cx)).child("←")))
-        .child(div().font_semibold().child("Files"))
-        .child(div().flex_1().min_w(0).truncate().text_right().text_size(12).text_color(t.dim).child(this.file ?? this.root?.split(/[\\/]/).pop() ?? "")))
+        .child((bare ? div().font_medium() : div().font_semibold()).child("Files"))
+        .child(div().flex_1().min_w(0).truncate().text_right().text_size(bare ? 12.5 : 12).text_color(t.dim).child(this.file ?? this.root?.split(/[\\/]/).pop() ?? "")))
       .when(!this.file, el => el.child(this.searchBox(t)))
       .when(!this.file && Boolean(this.query), el => el.child(this.resultList(t)))
       .when(!this.file && !this.query, el => el.child(v_flex().id("files-tree").flex_1().min_h(0).overflow_y_scrollbar().p(6).children(this.rows("", 0, [], t))

@@ -13,12 +13,15 @@ the search box.
 ## What you see
 
 One column that fills its block: `background`, radius 10, 1px `border`,
-13px `foreground` text. Top to bottom:
+13px `foreground` text. With `"bare": true` in the block's
+`content.props`, as in Herdr's own `main` layout, it has no background,
+radius or border, so the layout's surface shows through. Top to bottom:
 
 - **Header**, 42px, 14px side padding, bottom `border`. "Files" in
   semibold, then on the right the last part of the folder's path at 12px
   `dim`. While a file is open, a `←` (20px wide, `muted`) comes first and
-  the right side shows the file's path.
+  the right side shows the file's path. With `bare`, the header is 32px
+  with 12.5px text and no bottom border, and "Files" is medium.
 - **Search area**, hidden while a file is open. 6px padding, 6px gaps,
   bottom `border`:
   - Two mode tabs, "Names" and "Contents": 22px tall, 8px side padding,
@@ -128,7 +131,7 @@ One column that fills its block: `background`, radius 10, 1px `border`,
   with props `{ "launch": true }`. The layout puts the pane in by setting
   the `files` block's `content.mod` to `herdr-files`.
 - One mod, three roles chosen by `props()`:
-  - none: the pane.
+  - none, or only `bare`: the pane.
   - `launch`: what `mod.open:herdr-files` opens. It finds the block whose
     `content.mod` is `herdr-files` in `layout()`, runs `layout.show` on each
     node above it and `layout.select` on each stack, sets
@@ -206,6 +209,9 @@ One column that fills its block: `background`, radius 10, 1px `border`,
 - `herdr-app check mods/herdr-files` passes.
 - With the pane in the layout and the program in `bin/`, Cmd-Shift-F shows
   the Files pane with the cursor in the search box.
+- In a clone of Herdr's `main` layout, where the `files` block has
+  `"bare": true`, the pane has no border and its header has no line under
+  it. In a block without `bare`, it has both.
 - Typing a file's name followed by `:18` lists that file first, and Enter
   opens it with line 18 selected. Escape goes back to the results with the
   cursor in the search box, where Up and Down work again.
