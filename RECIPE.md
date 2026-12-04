@@ -121,7 +121,7 @@ radius or border, so the layout's surface shows through. Top to bottom:
 ## Built from
 
 - `mods/herdr-files/` began as a copy of Herdr 0.1.16's `files` mod
-  (`mod.clone`), with its changes up to 0.1.18 brought in. The tree, the
+  (`mod.clone`), with its changes up to 0.1.20 brought in. The tree, the
   preview, the Git marks and the folder listing are that mod's code.
 - The Git marks come from one `git status` per repository, shared with
   Herdr's Changes panel through the map at
@@ -146,8 +146,9 @@ radius or border, so the layout's surface shows through. Top to bottom:
   `v_virtual_list`, `VirtualListScrollHandle`, `Scrollbar`. The exclude
   patterns are kept in `localStorage` under `exclude`.
 - Programs it runs with `exec`: `sh` to list a folder (PowerShell on
-  Windows), `git rev-parse` and `git status` for the marks, and the
-  `herdr-files` program for search, with `on` set to the space's machine.
+  Windows, unless a WSL distro is picked), `git rev-parse` and
+  `git status` for the marks, and the `herdr-files` program for search,
+  with `on` set to the space's machine.
   On this computer it tries `<appHome()>/mods/herdr-files/bin/herdr-files`,
   then `herdr-files` on `PATH`. On another machine it tries `herdr-files`,
   then `sh -c 'exec "$HOME/.local/bin/herdr-files" "$@"'`. It remembers the
